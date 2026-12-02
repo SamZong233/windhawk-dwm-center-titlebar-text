@@ -6,6 +6,10 @@ and Windows 8 did.
 
 一个 Windhawk 模组：让 DWM 绘制的窗口标题栏文字居中显示（WinCenterTitle 的新版 Windows 11 移植）。
 
+![Control Panel with a centered title](screenshots/control-panel.png)
+
+![Run dialog with a centered title](screenshots/run-dialog.png)
+
 ## Why another one?
 
 Recent Windows 11 builds (e.g. 26H1, build 28000) render the caption text in
@@ -31,8 +35,17 @@ DirectWrite path instead.
 3. Create a new mod, paste [`dwm-center-titlebar-text.wh.cpp`](dwm-center-titlebar-text.wh.cpp),
    compile and enable.
 
-Windows that are already open update the next time their title bar is
-re-laid out (resize, title change, focus change).
+When the mod is enabled, disabled or its settings change, it asks DWM to lay
+out all windows again, so open windows update right away.
+
+## Differences from similar mods
+
+- **Center Titlebar** (`center-titlebar`) hooks `DrawTextW`, the GDI path used
+  by older builds; it has no effect where uDWM draws the title with
+  `CDWriteText`. This mod only loads on those newer builds.
+- **Caption Buttons Customizer** can also center the title (by moving the title
+  visual), as one option among many caption-button features. This mod is a
+  small single-purpose mod that only changes the text layout.
 
 ## How it works
 
